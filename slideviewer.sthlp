@@ -119,7 +119,7 @@ instead of being reset to ./ignore; a missing folder is an error; leading {cmd:~
 
 {title:Author}
 
-{p 4 4 2}Eric A. Booth {break} 
+{p 4 4 2}Eric A. Booth, Sr Researcher, Texas 2036 {break} 
          eric.a.booth@gmail.com {break} 
 		 {browse "http://www.eric-booth.com"} {break}
 		 {browse "https://github.com/ericabooth"}

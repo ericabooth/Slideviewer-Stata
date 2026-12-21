@@ -1,4 +1,4 @@
-*! version 2.0.2  09nov2026  Eric A. Booth <eric.a.booth@gmail.com>
+*! version 2.0.2  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *! slideviewer.ado - manage and navigate SMCL slides in the Stata Viewer
 ** Version 2.0.2 : Nov 2026 - slide names keep their case (matched to the file on disk
 **                 without regard to case), so next/prev work after opening a mixed-case
