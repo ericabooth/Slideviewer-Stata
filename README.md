@@ -34,7 +34,7 @@ ssc install slideviewer
 To install the development version from this repository instead:
 
 ```stata
-net install slideviewer, from("https://raw.githubusercontent.com/ericabooth/Slideviewer-Stata/main/") replace force
+net install slideviewer, from("https://raw.githubusercontent.com/ericabooth/Slideviewer-Stata/main/") replace
 discard
 which slideviewer
 help slideviewer
