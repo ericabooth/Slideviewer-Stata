@@ -20,7 +20,7 @@ Version 2.0 (current release 2.0.2) is optimized for Stata 16+ and introduces in
 - **Automatic Sequencing:** Navigate through your slide deck alphabetically using the `next`, `prev`, `first`, and `last` keywords.
 - **Dynamic Navigation Bar:** Inject an interactive header and footer (`[First] [Prev] [TOC] [Next] [Last]`) into any slide automatically with the `navbar` option.
 - **Auto-Generated TOC:** Instantly create a clickable Table of Contents of all `.smcl` files in your project directory using `slideviewer toc`.
-- **Persistent State:** Set your project subdirectory once, and `slideviewer` remembers it across your entire Stata session.
+- **Persistent State:** Set your project subdirectory once, and `slideviewer` remembers it across your entire Stata session (give the full path if you will change the working directory).
 - **UTF-8 Ready:** Full support for modern Stata character encoding.
 
 ---

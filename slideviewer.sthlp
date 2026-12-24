@@ -47,10 +47,11 @@ file on disk without regard to case, and the on-disk spelling is remembered, so
 {p 4 8 2}
 {cmdab:s:ubdir}({it:path}) defines the directory where the .smcl slides are stored. Once set, 
 this path is remembered across calls until changed or cleared. The path may be quoted, may
-contain spaces, and may start with {cmd:~} (expanded from your home folder). Setting a new
-{cmd:subdir()} starts the deck over. If the folder does not exist, {cmd:slideviewer} stops with
-error 601 rather than falling back to another folder. When no {cmd:subdir()} has been set, the
-default is a folder named "ignore" in the current working directory. {p_end}
+contain spaces, and may start with {cmd:~} (expanded from your home folder). Give the full
+path if you will change the working directory. Setting a new {cmd:subdir()} starts the deck
+over. If the folder does not exist, {cmd:slideviewer} stops with error 601 rather than falling
+back to another folder. When no {cmd:subdir()} has been set, the default is a folder named
+"ignore" in the current working directory. {p_end}
 
 {p 4 8 2}
 {cmd:navbar} injects a navigation header and footer into the viewer. This provides clickable 
@@ -96,7 +97,7 @@ To enable an interactive navigation bar that appears automatically on every slid
 Every slide will now show navigation links at the top and bottom.
 
 {marker mwe3}
-{dlgtab:Example 3: Creating a custom TOC}
+{dlgtab:Example 3: Showing the table of contents}
 
 {p 8 12 2}{cmd:. slideviewer toc}{p_end}
 
