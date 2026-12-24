@@ -1,14 +1,10 @@
 *! version 2.0.2  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *! slideviewer.ado - manage and navigate SMCL slides in the Stata Viewer
-** Version 2.0.2 : Nov 2026 - slide names keep their case (matched to the file on disk
-**                 without regard to case), so next/prev work after opening a mixed-case
-**                 slide by name and TOC links work on case-sensitive file systems;
-**                 backslashes in subdir() are normalized; standard version line
-** Version 2.0.1 : Nov 2026 - quoted subdir() kept as a path (was reset to ./ignore);
-**                 a missing subdir() now errors instead of falling back; leading ~
-**                 expanded from HOME/USERPROFILE; navbar copies slide text verbatim
-**                 (macval), so local and global macro references and odd quotes survive
-** Version 2.0   : May 2026
+** Version 2.0.2 : Nov 2026 - slide names matched without regard to case; subdir()
+**                 accepts backslashes
+** Version 2.0.1 : Nov 2026 - subdir() accepts quoted paths and a leading ~; navbar
+**                 copies slide text exactly as written
+** Version 2.0   : May 2026 - keywords, table of contents, navigation bar
 ** Version 1.1 : Feb 2012
 ** Version 1.0 : Jan 2012
 

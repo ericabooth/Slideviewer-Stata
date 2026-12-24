@@ -1,31 +1,20 @@
 # slideviewer for Stata
 
-**Interactive navigation engine for SMCL-based slides, presentations, and tutorials.**
+**Shows a folder of SMCL files as slides, one at a time, in the Stata Viewer.**
 
 [![Stata Version](https://img.shields.io/badge/Stata-16+-blue.svg)](https://www.stata.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+## Overview
 
-## 🚀 Overview
+`slideviewer` turns a folder of [SMCL](https://www.stata.com/help.cgi?smcl) files into a slide deck or tutorial that opens in the Stata Viewer. It works out the order of the slides from their file names and adds the links between them, so you do not type "Next" and "Previous" links in every file. It needs Stata 16 or newer.
 
-`slideviewer` is a powerful navigation tool designed to turn a collection of [SMCL](https://www.stata.com/help.cgi?smcl) files into a professional, interactive presentation or tutorial directly within the Stata Viewer window. 
+- `next`, `prev`, `first`, and `last` move through the slides in alphabetical order.
+- `navbar` adds a line of links (`[First] [Prev] [TOC] [Next] [Last]`) above and below each slide.
+- `slideviewer toc` opens a clickable table of contents of all `.smcl` files in the folder.
+- `slideviewer` remembers the folder and the current slide until the end of the Stata session. Give the full path if you will change the working directory.
 
-Version 2.0 (current release 2.0.2) is optimized for Stata 16+ and introduces intelligent sequencing, persistent state management, and a dynamic navigation bar—eliminating the need to manually hard-code "Next" and "Previous" links in every individual slide.
-
----
-
-## ✨ Key Features
-
-- **Automatic Sequencing:** Navigate through your slide deck alphabetically using the `next`, `prev`, `first`, and `last` keywords.
-- **Dynamic Navigation Bar:** Inject an interactive header and footer (`[First] [Prev] [TOC] [Next] [Last]`) into any slide automatically with the `navbar` option.
-- **Auto-Generated TOC:** Instantly create a clickable Table of Contents of all `.smcl` files in your project directory using `slideviewer toc`.
-- **Persistent State:** Set your project subdirectory once, and `slideviewer` remembers it across your entire Stata session (give the full path if you will change the working directory).
-- **UTF-8 Ready:** Full support for modern Stata character encoding.
-
----
-
-## 🛠️ Installation
+## Install
 
 ```stata
 ssc install slideviewer
@@ -40,42 +29,36 @@ which slideviewer
 help slideviewer
 ```
 
-The repository ships `slideviewer.pkg` and `stata.toc`, so the command and its
-help file arrive in one call. To install by hand instead, copy `slideviewer.ado`
-and `slideviewer.sthlp` into your PLUS or PERSONAL ado folder.
+To install by hand instead, copy `slideviewer.ado` and `slideviewer.sthlp` into your
+PLUS or PERSONAL ado folder.
 
----
+## Example
 
-## 📖 Minimum Working Example (MWE)
+1. Create a folder named `myslides` with three files: `01_intro.smcl`, `02_data.smcl`, and `03_results.smcl`.
 
-### 1. Organize your slides
-Create a folder named `myslides` and add three files: `01_intro.smcl`, `02_data.smcl`, and `03_results.smcl`.
+2. Open the first slide with the navigation links:
 
-### 2. Launch the viewer
-Start your presentation and enable the interactive navigation bar:
-```stata
-slideviewer first, subdir("myslides") navbar
-```
+   ```stata
+   slideviewer first, subdir("myslides") navbar
+   ```
 
-### 3. Navigate seamlessly
-Once launched, you can move through the deck using the on-screen links or the command line:
-```stata
-slideviewer next
-slideviewer toc
-```
+3. Move through the slides with the links on the screen, or by command:
 
----
+   ```stata
+   slideviewer next
+   slideviewer toc
+   ```
 
-## ⚙️ Options & Keywords
+## Keywords and options
 
-### Navigation Keywords
+### Keywords
 | Keyword | Action |
 | :--- | :--- |
-| `next` | Moves to the alphabetically next slide. |
-| `prev` | Moves to the alphabetically previous slide. |
-| `first` | Jumps to the very first slide. |
-| `last` | Jumps to the very last slide. |
-| `toc` | Generates a clickable Table of Contents. |
+| `next` | Opens the next slide in alphabetical order. |
+| `prev` | Opens the previous slide in alphabetical order. |
+| `first` | Opens the first slide. |
+| `last` | Opens the last slide. |
+| `toc` | Opens a clickable table of contents. |
 
 Keywords are not case sensitive. A slide name is matched to the file on disk without regard to case, and the on-disk spelling is remembered, so `slideviewer results` opens `Results.smcl` and `next` continues from it.
 
@@ -83,30 +66,24 @@ Keywords are not case sensitive. A slide name is matched to the file on disk wit
 | Option | Description |
 | :--- | :--- |
 | `subdir(path)` | Sets the directory containing your `.smcl` files. Quotes, spaces, and a leading `~` are fine; a folder that does not exist stops with error 601. |
-| `navbar` | Injects interactive [First][Prev][TOC][Next][Last] links. |
+| `navbar` | Adds the links [First] [Prev] [TOC] [Next] [Last] above and below the slide. |
 | `post` | Stores the name of the slide just shown in `r(lastslide)` (and the global `$totalscore` in `r(totalscore)`). |
-| `clear` | Resets the persistent subdirectory and current slide state. |
+| `clear` | Forgets the folder and the current slide. |
 
 ### Stored results
 With `post`: `r(lastslide)` (the slide just shown) and `r(totalscore)` (a copy of the global `$totalscore`, empty unless your tutorial slides set it).
 
----
-
 ## Changelog
 
-- **2.0.2 (9 Nov 2026):** slide names keep their case and are matched to the file on disk without regard to case, so `next`/`prev` work after opening a mixed-case slide by name and TOC links work on case-sensitive file systems. Backslashes in `subdir()` are normalized. Standard `*! version` line.
-- **2.0.1 (9 Nov 2026):** a quoted `subdir("myslides")`, as in the examples, is now used as the path (before, it was reset to `./ignore`, giving r(601) or the wrong deck). A missing folder is an error instead of a silent fallback. A leading `~` is expanded. `navbar` copies slide text verbatim, so `` `v' ``, `$S_DATE`, and lines with an unbalanced `"` survive.
-- **2.0 (May 2026):** Stata 16+ rewrite with keywords, TOC, and navbar.
+- **2.0.2** (2026-11-09): slide names are matched to files without regard to case, so `next`, `prev`, and table-of-contents links work with mixed-case names. `subdir()` accepts backslashes.
+- **2.0.1** (2026-11-09): `subdir()` accepts quoted paths and a leading `~`, and a missing folder is an error. `navbar` copies slide text exactly as written.
+- **2.0** (May 2026): rewrite for Stata 16 and later, with keywords, a table of contents, and a navigation bar.
 
----
+## Author
 
-## 👤 Author
+Eric A. Booth, Sr Researcher, Texas 2036 ([eric.a.booth@gmail.com](mailto:eric.a.booth@gmail.com)),
+[www.eric-booth.com](http://www.eric-booth.com)
 
-**Eric A. Booth**
-- 🏛️ Sr Researcher, Texas 2036
-- 📧 [eric.a.booth@gmail.com](mailto:eric.a.booth@gmail.com)
-- 🌐 [www.eric-booth.com](http://www.eric-booth.com)
-- 💼 [GitHub Profile](https://github.com/ericabooth)
+## License
 
-## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).

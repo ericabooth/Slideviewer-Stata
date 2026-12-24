@@ -109,14 +109,16 @@ Every slide will now show navigation links at the top and bottom.
 
 {title:Changes}
 
-{p 4 8 2}2.0.2 (9 November 2026): slide names keep their case and are matched to the file on
-disk without regard to case, so {cmd:next}/{cmd:prev} work after opening a mixed-case slide by
-name and TOC links work on case-sensitive file systems; backslashes in {cmd:subdir()} are
-normalized; standard version line.{p_end}
+{p 4 8 2}2.0.2 (9 November 2026): slide names are matched to files without regard to
+case, so {cmd:next}, {cmd:prev}, and table-of-contents links work with mixed-case
+names. {cmd:subdir()} accepts backslashes.{p_end}
 
-{p 4 8 2}2.0.1 (9 November 2026): a quoted {cmd:subdir()} (as in the examples) is kept as a path
-instead of being reset to ./ignore; a missing folder is an error; leading {cmd:~} is expanded;
-{cmd:navbar} keeps macro references and unbalanced quotes in slide text.{p_end}
+{p 4 8 2}2.0.1 (9 November 2026): {cmd:subdir()} accepts quoted paths and a leading
+{cmd:~}, and a missing folder is an error. {cmd:navbar} copies slide text exactly as
+written.{p_end}
+
+{p 4 8 2}2.0 (May 2026): rewrite for Stata 16 and later, with keywords, a table of
+contents, and a navigation bar.{p_end}
 
 {title:Author}
 
