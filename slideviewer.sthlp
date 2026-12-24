@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.2  09nov2026}{...}
+{* *! version 2.0.3  24dec2026}{...}
 {hline}
 help for {hi:slideviewer}
 {hline}
@@ -19,7 +19,7 @@ It allows for easy traversal of a slide deck stored in a subdirectory, automatic
 generation, and an optional interactive navigation bar.
 
 {p 4 4 2}
-Version 2.0.2 (9 November 2026) is optimized for Stata 16+ and supports UTF-8 encoding.
+Version 2.0.3 (24 December 2026) needs Stata 16 or newer and supports UTF-8 text.
 
 {title:Navigation Keywords}
 
@@ -89,17 +89,23 @@ Now you can navigate from the command line or via links in the slides:
 {dlgtab:Example 2: Using the Navigation Bar}
 
 {p 4 4 2}
-To enable an interactive navigation bar that appears automatically on every slide:
+To open a slide with navigation links above and below it:
 
 {p 8 12 2}{cmd:. slideviewer first, subdir("myslides") navbar}{p_end}
 
 {p 4 4 2}
-Every slide will now show navigation links at the top and bottom.
+Every slide you open from these links has them as well. If you type the command instead,
+repeat the option:
+
+{p 8 12 2}{cmd:. slideviewer next, navbar}{p_end}
 
 {marker mwe3}
 {dlgtab:Example 3: Showing the table of contents}
 
 {p 8 12 2}{cmd:. slideviewer toc}{p_end}
+
+{p 4 4 2}
+With {cmd:slideviewer toc, navbar}, each slide in the table opens with the navigation links.
 
 {title:Stored results}
 
@@ -108,6 +114,9 @@ Every slide will now show navigation links at the top and bottom.
 {p 8 24 2}{cmd:r(totalscore)}{space 3}contents of {cmd:$totalscore}{p_end}
 
 {title:Changes}
+
+{p 4 8 2}2.0.3 (24 December 2026): the table of contents and the slides with
+{cmd:navbar} open with SMCL formatting.{p_end}
 
 {p 4 8 2}2.0.2 (9 November 2026): slide names are matched to files without regard to
 case, so {cmd:next}, {cmd:prev}, and table-of-contents links work with mixed-case

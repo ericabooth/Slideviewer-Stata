@@ -45,8 +45,8 @@ PLUS or PERSONAL ado folder.
 3. Move through the slides with the links on the screen, or by command:
 
    ```stata
-   slideviewer next
-   slideviewer toc
+   slideviewer next, navbar
+   slideviewer toc, navbar
    ```
 
 ## Keywords and options
@@ -66,7 +66,7 @@ Keywords are not case sensitive. A slide name is matched to the file on disk wit
 | Option | Description |
 | :--- | :--- |
 | `subdir(path)` | Sets the directory containing your `.smcl` files. Quotes, spaces, and a leading `~` are fine; a folder that does not exist stops with error 601. |
-| `navbar` | Adds the links [First] [Prev] [TOC] [Next] [Last] above and below the slide. |
+| `navbar` | Adds the links [First] [Prev] [TOC] [Next] [Last] above and below the slide. Slides opened from these links have them too; repeat the option when you type a command. |
 | `post` | Stores the name of the slide just shown in `r(lastslide)` (and the global `$totalscore` in `r(totalscore)`). |
 | `clear` | Forgets the folder and the current slide. |
 
@@ -75,6 +75,7 @@ With `post`: `r(lastslide)` (the slide just shown) and `r(totalscore)` (a copy o
 
 ## Changelog
 
+- **2.0.3** (2026-12-24): the table of contents and the slides with `navbar` open with SMCL formatting.
 - **2.0.2** (2026-11-09): slide names are matched to files without regard to case, so `next`, `prev`, and table-of-contents links work with mixed-case names. `subdir()` accepts backslashes.
 - **2.0.1** (2026-11-09): `subdir()` accepts quoted paths and a leading `~`, and a missing folder is an error. `navbar` copies slide text exactly as written.
 - **2.0** (May 2026): rewrite for Stata 16 and later, with keywords, a table of contents, and a navigation bar.

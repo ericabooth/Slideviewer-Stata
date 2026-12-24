@@ -1,5 +1,6 @@
-*! version 2.0.2  09nov2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! version 2.0.3  24dec2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *! slideviewer.ado - manage and navigate SMCL slides in the Stata Viewer
+** Version 2.0.3 : Dec 2026 - toc and navbar pages open with SMCL formatting
 ** Version 2.0.2 : Nov 2026 - slide names matched without regard to case; subdir()
 **                 accepts backslashes
 ** Version 2.0.1 : Nov 2026 - subdir() accepts quoted paths and a leading ~; navbar
@@ -174,7 +175,7 @@ program define _sv_gen_toc
     file write `fh' `"{p 4 8 2}{stata "slideviewer first`navopt'":[Back to Start]}{p_end}"' _n
     
     file close `fh'
-    view "`tocfile'"
+    view "`tocfile'", smcl
 end
 
 *-- Helper: View with Navigation Bar
@@ -204,12 +205,12 @@ program define _sv_view_with_navbar
     }
     file close `fh_in'
     
-    * Footer
-    file write `fh_out' "{hline}" _n
+    * Footer (the blank line ends an open paragraph in the slide)
+    file write `fh_out' _n "{hline}" _n
     file write `fh_out' "{center:{stata slideviewer first, navbar:[First]}  {stata slideviewer prev, navbar:[Prev]}  {stata slideviewer toc, navbar:[TOC]}  {stata slideviewer next, navbar:[Next]}  {stata slideviewer last, navbar:[Last]}}" _n
     
     file close `fh_out'
-    view "`viewfile'"
+    view "`viewfile'", smcl
 end
 
 *-- Helper: expand a leading ~ from HOME (or USERPROFILE / HOMEDRIVE+HOMEPATH on Windows)
