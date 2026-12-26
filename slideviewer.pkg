@@ -1,14 +1,13 @@
 v 3
 d slideviewer: navigate SMCL slides, presentations, and tutorials in the Stata Viewer
 d
-d slideviewer turns a folder of .smcl files into an interactive presentation or
-d tutorial inside the Stata Viewer, so a deck needs no hard-coded Next and
-d Previous links in each slide.  Move through the deck alphabetically with next,
-d prev, first, and last; the navbar option injects a clickable
-d [First] [Prev] [TOC] [Next] [Last] header and footer into any slide as it is
-d shown.  slideviewer toc builds a clickable table of contents of every .smcl
-d file in the project directory.  The project subdirectory is
-d remembered for the rest of the session.  UTF-8 text is supported.
+d slideviewer shows a folder of .smcl files as a slide presentation or
+d tutorial in the Stata Viewer, without Next and Previous links typed into
+d each slide. next, prev, first, and last move through the slides in
+d alphabetical order, and navbar adds links for those moves to the top and
+d bottom of each slide. slideviewer toc builds a table of contents with
+d links to every slide. The project folder is set once and remembered for
+d the session.
 d
 d Requires: Stata 16.0 or newer
 d
