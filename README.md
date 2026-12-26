@@ -60,12 +60,12 @@ PLUS or PERSONAL ado folder.
 | `last` | Opens the last slide. |
 | `toc` | Opens a clickable table of contents. |
 
-Keywords are not case sensitive. A slide name is matched to the file on disk without regard to case, and the on-disk spelling is remembered, so `slideviewer results` opens `Results.smcl` and `next` continues from it. Quote a name that contains a comma. To open a slide whose name is a keyword, such as `toc.smcl`, type the name with `.smcl`.
+In the alphabetical order, names that start with a capital letter come before names that start with a small letter. Keywords are not case sensitive. A slide name is matched to the file on disk without regard to case, and the on-disk spelling is remembered, so `slideviewer results` opens `Results.smcl` and `next` continues from it. Quote a name that contains a comma. To open a slide whose name is a keyword, such as `toc.smcl`, type the name with `.smcl`.
 
 ### Options
 | Option | Description |
 | :--- | :--- |
-| `subdir(path)` | Sets the directory containing your `.smcl` files. Quotes, spaces, and a leading `~` are fine; a folder that does not exist stops with error 601. |
+| `subdir(path)` | Sets the directory containing your `.smcl` files. Quotes, spaces, and a leading `~` are fine; a folder that does not exist stops with error 601. Each use starts the deck over, so leave it out when you type `next` or `prev`. |
 | `navbar` | Adds the links [First] [Prev] [TOC] [Next] [Last] above and below the slide. Slides opened from these links have them too; repeat the option when you type a command. |
 | `post` | Stores the name of the slide just shown in `r(lastslide)` (and the global `$totalscore` in `r(totalscore)`). |
 | `clear` | Forgets the folder and the current slide. |

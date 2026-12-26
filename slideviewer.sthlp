@@ -38,7 +38,8 @@ Instead of a filename, you can use the following keywords:
 {cmd:toc} {space 7} Generates a clickable Table of Contents of all .smcl files in the subdirectory. {p_end}
 
 {p 4 4 2}
-Keywords are not case sensitive. A slide name (with or without {cmd:.smcl}) is matched to the
+In the alphabetical order, names that start with a capital letter come before names that start
+with a small letter. Keywords are not case sensitive. A slide name (with or without {cmd:.smcl}) is matched to the
 file on disk without regard to case, and the on-disk spelling is remembered, so
 {cmd:slideviewer results} opens {it:Results.smcl} and {cmd:next} continues from it.
 Quote a name that contains a comma. To open a slide whose name is a keyword, such as
@@ -50,8 +51,8 @@ Quote a name that contains a comma. To open a slide whose name is a keyword, suc
 {cmdab:s:ubdir}({it:path}) defines the directory where the .smcl slides are stored. Once set, 
 this path is remembered across calls until changed or cleared. The path may be quoted, may
 contain spaces, and may start with {cmd:~} (expanded from your home folder). Give the full
-path if you will change the working directory. Setting a new {cmd:subdir()} starts the deck
-over. If the folder does not exist, {cmd:slideviewer} stops with error 601 rather than falling
+path if you will change the working directory. Each use of {cmd:subdir()} starts the deck
+over, also when it names the same folder, so leave it out when you type {cmd:next} or {cmd:prev}. If the folder does not exist, {cmd:slideviewer} stops with error 601 rather than falling
 back to another folder. When no {cmd:subdir()} has been set, the default is a folder named
 "ignore" in the current working directory. {p_end}
 
