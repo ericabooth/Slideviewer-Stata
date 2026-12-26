@@ -1,5 +1,6 @@
-*! version 2.0.3  24dec2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! version 2.0.4  27dec2026  Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *! slideviewer.ado - manage and navigate SMCL slides in the Stata Viewer
+** Version 2.0.4 : Dec 2026 - slide names may be quoted and may contain commas
 ** Version 2.0.3 : Dec 2026 - toc and navbar pages open with SMCL formatting
 ** Version 2.0.2 : Nov 2026 - slide names matched without regard to case; subdir()
 **                 accepts backslashes
@@ -43,6 +44,11 @@ program define slideviewer, rclass
 
     if `"$S_slideviewer_subdir"' == "" {
         * Default to "ignore" folder in PWD if nothing specified
+        mata: st_local("svok", strofreal(direxists(st_global("c(pwd)") + "/ignore")))
+        if "`svok'" != "1" {
+            di as err `"directory `c(pwd)'/ignore not found; specify subdir()"'
+            exit 601
+        }
         global S_slideviewer_subdir `"`c(pwd)'/ignore"'
     }
     mata: st_local("svok", strofreal(direxists(st_global("S_slideviewer_subdir"))))
@@ -64,13 +70,20 @@ program define slideviewer, rclass
     *-- Parse Input / Keyword Logic
     loc target ""
     * lower() is used only to recognize keywords; a slide name keeps its case
-    loc raw = trim(`"`anything'"')
+    gettoken raw rest : anything
+    if `"`rest'"' != "" loc raw `"`anything'"'
+    loc raw = trim(`"`raw'"')
+    loc isfile 0
     if lower(substr(`"`raw'"', -5, .)) == ".smcl" {
         loc raw = substr(`"`raw'"', 1, length(`"`raw'"') - 5)
+        * a name typed with .smcl is a slide first and a keyword second
+        foreach f in `files' {
+            if lower("`f'") == lower(`"`raw'.smcl"') loc isfile 1
+        }
     }
     loc cmd = lower(`"`raw'"')
 
-    if inlist("`cmd'", "next", "prev", "first", "last", "toc") {
+    if !`isfile' & inlist(`"`cmd'"', "next", "prev", "first", "last", "toc") {
         
         * Find current index
         loc current_idx = 0
@@ -108,7 +121,7 @@ program define slideviewer, rclass
     }
     else {
         * Treat as filename
-        if "`cmd'" == "" {
+        if `"`cmd'"' == "" {
             * If nothing specified, show current or first
             if "$S_slideviewer_current" != "" loc target "$S_slideviewer_current"
             else loc target : word 1 of `files'
@@ -116,9 +129,9 @@ program define slideviewer, rclass
         else {
             * Resolve the name against the files on disk without regard to case,
             * and remember the on-disk spelling
-            loc target "`raw'.smcl"
+            loc target `"`raw'.smcl"'
             foreach f in `files' {
-                if lower("`f'") == lower("`raw'.smcl") {
+                if lower("`f'") == lower(`"`raw'.smcl"') {
                     loc target "`f'"
                     continue, break
                 }
@@ -168,7 +181,7 @@ program define _sv_gen_toc
     
     foreach f in `files' {
         loc fname : subinstr local f ".smcl" "", all
-        file write `fh' `"{p 4 8 2}{stata "slideviewer `fname'`navopt'":`fname'}{p_end}"' _n
+        file write `fh' `"{p 4 8 2}{stata `"slideviewer "`f'"`navopt'"':`fname'}{p_end}"' _n
     }
     
     file write `fh' _n "{hline}" _n
@@ -183,33 +196,8 @@ program define _sv_view_with_navbar
     args sourcefile navbar_opt
     
     tempfile viewfile
-    tempname fh_in fh_out
-    
-    file open `fh_out' using "`viewfile'", write text
-    
-    * Header
-    file write `fh_out' "{smcl}" _n
-    file write `fh_out' "{center:{stata slideviewer first, navbar:[First]}  {stata slideviewer prev, navbar:[Prev]}  {stata slideviewer toc, navbar:[TOC]}  {stata slideviewer next, navbar:[Next]}  {stata slideviewer last, navbar:[Last]}}" _n
-    file write `fh_out' "{hline}" _n
-    
-    * Content
-    file open `fh_in' using `"`sourcefile'"', read text
-    file read `fh_in' line
-    while r(eof) == 0 {
-        * Skip {smcl} tag in source to avoid nested tags if possible, though Stata handles it okay
-        * macval() keeps macro references and unbalanced quotes in slide text verbatim
-        if trim(lower(`"`macval(line)'"')) != "{smcl}" {
-            file write `fh_out' `"`macval(line)'"' _n
-        }
-        file read `fh_in' line
-    }
-    file close `fh_in'
-    
-    * Footer (the blank line ends an open paragraph in the slide)
-    file write `fh_out' _n "{hline}" _n
-    file write `fh_out' "{center:{stata slideviewer first, navbar:[First]}  {stata slideviewer prev, navbar:[Prev]}  {stata slideviewer toc, navbar:[TOC]}  {stata slideviewer next, navbar:[Next]}  {stata slideviewer last, navbar:[Last]}}" _n
-    
-    file close `fh_out'
+    * Header, slide text exactly as written (without its own {smcl} line), footer
+    mata: _sv_wrap(st_local("sourcefile"), st_local("viewfile"))
     view "`viewfile'", smcl
 end
 
@@ -233,4 +221,28 @@ program define _sv_expand_home, rclass
         loc path `"`home'`macval(rest)'"'
     }
     return local path `"`macval(path)'"'
+end
+
+mata:
+void _sv_wrap(string scalar src, string scalar dst)
+{
+    string colvector L
+    string scalar bar
+    real scalar fh, i
+    L = cat(src)
+    bar = "{center:{stata slideviewer first, navbar:[First]}  {stata slideviewer prev, navbar:[Prev]}  {stata slideviewer toc, navbar:[TOC]}  {stata slideviewer next, navbar:[Next]}  {stata slideviewer last, navbar:[Last]}}"
+    if (fileexists(dst)) unlink(dst)
+    fh = fopen(dst, "w")
+    fput(fh, "{smcl}")
+    fput(fh, bar)
+    fput(fh, "{hline}")
+    for (i = 1; i <= rows(L); i++) {
+        if (strlower(strtrim(L[i])) != "{smcl}") fput(fh, L[i])
+    }
+    // the blank line ends an open paragraph in the slide
+    fput(fh, "")
+    fput(fh, "{hline}")
+    fput(fh, bar)
+    fclose(fh)
+}
 end

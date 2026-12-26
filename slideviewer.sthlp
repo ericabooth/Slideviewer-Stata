@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.3  24dec2026}{...}
+{* *! version 2.0.4  27dec2026}{...}
 {hline}
 help for {hi:slideviewer}
 {hline}
@@ -19,7 +19,7 @@ It allows for easy traversal of a slide deck stored in a subdirectory, automatic
 generation, and an optional interactive navigation bar.
 
 {p 4 4 2}
-Version 2.0.3 (24 December 2026) needs Stata 16 or newer and supports UTF-8 text.
+Version 2.0.4 (27 December 2026) needs Stata 16 or newer and supports UTF-8 text.
 
 {title:Navigation Keywords}
 
@@ -41,6 +41,8 @@ Instead of a filename, you can use the following keywords:
 Keywords are not case sensitive. A slide name (with or without {cmd:.smcl}) is matched to the
 file on disk without regard to case, and the on-disk spelling is remembered, so
 {cmd:slideviewer results} opens {it:Results.smcl} and {cmd:next} continues from it.
+Quote a name that contains a comma. To open a slide whose name is a keyword, such as
+{it:toc.smcl}, type the name with {cmd:.smcl}.
 
 {title:Options}
 
@@ -75,7 +77,7 @@ slides set it, for example to keep a running quiz score). {p_end}
 
 {p 4 4 2}
 1. Create a folder named "myslides" in your current directory.{break}
-2. Put three files in it: {it:slide1.smcl}, {it:slide2.smcl}, {it:slide3.smcl}.{break}
+2. Put these files in it: {it:slide1.smcl}, {it:slide2.smcl}, {it:slide3.smcl}.{break}
 3. Start the viewer:
 
 {p 8 12 2}{cmd:. slideviewer first, subdir("myslides")}{p_end}
@@ -114,6 +116,9 @@ With {cmd:slideviewer toc, navbar}, each slide in the table opens with the navig
 {p 8 24 2}{cmd:r(totalscore)}{space 3}contents of {cmd:$totalscore}{p_end}
 
 {title:Changes}
+
+{p 4 8 2}2.0.4 (27 December 2026): slide names may be quoted, may contain commas, and may
+be the same as a keyword.{p_end}
 
 {p 4 8 2}2.0.3 (24 December 2026): the table of contents and the slides with
 {cmd:navbar} open with SMCL formatting.{p_end}

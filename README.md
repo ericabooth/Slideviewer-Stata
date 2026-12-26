@@ -34,7 +34,7 @@ PLUS or PERSONAL ado folder.
 
 ## Example
 
-1. Create a folder named `myslides` with three files: `01_intro.smcl`, `02_data.smcl`, and `03_results.smcl`.
+1. Create a folder named `myslides` with these files: `01_intro.smcl`, `02_data.smcl`, and `03_results.smcl`.
 
 2. Open the first slide with the navigation links:
 
@@ -60,7 +60,7 @@ PLUS or PERSONAL ado folder.
 | `last` | Opens the last slide. |
 | `toc` | Opens a clickable table of contents. |
 
-Keywords are not case sensitive. A slide name is matched to the file on disk without regard to case, and the on-disk spelling is remembered, so `slideviewer results` opens `Results.smcl` and `next` continues from it.
+Keywords are not case sensitive. A slide name is matched to the file on disk without regard to case, and the on-disk spelling is remembered, so `slideviewer results` opens `Results.smcl` and `next` continues from it. Quote a name that contains a comma. To open a slide whose name is a keyword, such as `toc.smcl`, type the name with `.smcl`.
 
 ### Options
 | Option | Description |
@@ -75,6 +75,7 @@ With `post`: `r(lastslide)` (the slide just shown) and `r(totalscore)` (a copy o
 
 ## Changelog
 
+- **2.0.4** (2026-12-27): slide names may be quoted, may contain commas, and may be the same as a keyword.
 - **2.0.3** (2026-12-24): the table of contents and the slides with `navbar` open with SMCL formatting.
 - **2.0.2** (2026-11-09): slide names are matched to files without regard to case, so `next`, `prev`, and table-of-contents links work with mixed-case names. `subdir()` accepts backslashes.
 - **2.0.1** (2026-11-09): `subdir()` accepts quoted paths and a leading `~`, and a missing folder is an error. `navbar` copies slide text exactly as written.
