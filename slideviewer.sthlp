@@ -14,9 +14,9 @@ help for {hi:slideviewer}
 {title:Description}
 
 {p 4 4 2}
-{cmd:slideviewer} is a navigation engine for SMCL files (slides) displayed in the Stata Viewer. 
-It allows for easy traversal of a slide deck stored in a subdirectory, automatic table of contents 
-generation, and an optional interactive navigation bar.
+{cmd:slideviewer} shows a folder of SMCL files as slides, one at a time, in the Stata Viewer.
+It moves through the slides in alphabetical order. It can also open a clickable table of
+contents and add a bar of navigation links to the slides.
 
 {p 4 4 2}
 Version 2.0.4 (27 December 2026) needs Stata 16 or newer and supports UTF-8 text.
@@ -27,20 +27,20 @@ Version 2.0.4 (27 December 2026) needs Stata 16 or newer and supports UTF-8 text
 Instead of a filename, you can use the following keywords:
 
 {p 4 8 2}
-{cmd:next} {space 6} Moves to the next slide in alphabetical order. Wraps to the first slide after the last. {p_end}
+{cmd:next} {space 6} Opens the next slide in alphabetical order. Wraps to the first slide after the last. {p_end}
 {p 4 8 2}
-{cmd:prev} {space 6} Moves to the previous slide in alphabetical order. Wraps to the last slide from the first. {p_end}
+{cmd:prev} {space 6} Opens the previous slide in alphabetical order. Wraps to the last slide from the first. {p_end}
 {p 4 8 2}
-{cmd:first} {space 5} Jumps to the alphabetically first slide. {p_end}
+{cmd:first} {space 5} Opens the first slide in alphabetical order. {p_end}
 {p 4 8 2}
-{cmd:last} {space 6} Jumps to the alphabetically last slide. {p_end}
+{cmd:last} {space 6} Opens the last slide in alphabetical order. {p_end}
 {p 4 8 2}
-{cmd:toc} {space 7} Generates a clickable Table of Contents of all .smcl files in the subdirectory. {p_end}
+{cmd:toc} {space 7} Opens a clickable table of contents of all .smcl files in the subdirectory. {p_end}
 
 {p 4 4 2}
 In the alphabetical order, names that start with a capital letter come before names that start
 with a small letter. Keywords are not case sensitive. A slide name (with or without {cmd:.smcl}) is matched to the
-file on disk without regard to case, and the on-disk spelling is remembered, so
+file on disk without regard to case, and the on-disk spelling is stored, so
 {cmd:slideviewer results} opens {it:Results.smcl} and {cmd:next} continues from it.
 Quote a name that contains a comma. To open a slide whose name is a keyword, such as
 {it:toc.smcl}, type the name with {cmd:.smcl}.
@@ -48,18 +48,19 @@ Quote a name that contains a comma. To open a slide whose name is a keyword, suc
 {title:Options}
 
 {p 4 8 2}
-{cmdab:s:ubdir}({it:path}) defines the directory where the .smcl slides are stored. Once set, 
-this path is remembered across calls until changed or cleared. The path may be quoted, may
+{cmdab:s:ubdir}({it:path}) defines the directory where the .smcl slides are stored. The path is
+stored across calls until you change or clear it. The path may be quoted, may
 contain spaces, and may start with {cmd:~} (expanded from your home folder). Give the full
 path if you will change the working directory. Each use of {cmd:subdir()} starts the deck
-over, also when it names the same folder, so leave it out when you type {cmd:next} or {cmd:prev}. If the folder does not exist, {cmd:slideviewer} stops with error 601 rather than falling
-back to another folder. When no {cmd:subdir()} has been set, the default is a folder named
+over, also when it names the same folder, so leave it out when you type {cmd:next} or {cmd:prev}.
+If the folder does not exist, {cmd:slideviewer} stops with error 601 and does not use another
+folder. When no {cmd:subdir()} has been set, the default is a folder named
 "ignore" in the current working directory. {p_end}
 
 {p 4 8 2}
-{cmd:navbar} injects a navigation header and footer into the viewer. This provides clickable 
-links for [First] [Prev] [TOC] [Next] [Last] without needing to modify your individual slide files. 
-It works by generating a temporary SMCL file that wraps your content. Slide text is copied
+{cmd:navbar} adds the clickable links [First] [Prev] [TOC] [Next] [Last] above and below the
+slide. {cmd:slideviewer} writes the slide and the links to a temporary SMCL file, so your own
+slide files are not changed. Slide text is copied
 verbatim, so macro references such as {cmd:`v'} or {cmd:$S_DATE} and lines with an odd number
 of double quotes appear exactly as written. {p_end}
 
@@ -69,7 +70,7 @@ of double quotes appear exactly as written. {p_end}
 slides set it, for example to keep a running quiz score). {p_end}
 
 {p 4 8 2}
-{cmd:clear} resets the persistent state (clears the remembered subdirectory and current slide). {p_end}
+{cmd:clear} clears the stored subdirectory and the stored name of the current slide. {p_end}
 
 {title:Examples}
 
@@ -144,4 +145,4 @@ contents, and a navigation bar.{p_end}
 
 {title:Also see}
 
-{p 4 8 2}On-line: help for {help view}, {help smcl}
+{p 4 8 2}On-line: help for {help view}, {help smcl}{p_end}
